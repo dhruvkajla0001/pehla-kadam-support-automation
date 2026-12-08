@@ -1,0 +1,35 @@
+CLASSIFICATION PROMPT (for an LLM-based review or future extension)
+
+You are classifying customer support messages for Pehla Kadam. For each message,
+assign exactly ONE intent from this closed list:
+payment_failed, refund_request, certificate_not_received, login_issue,
+course_access, price_question, job_guarantee_question, stop_messages.
+
+Use the customer's main reason for contacting support. Return only valid JSON
+with keys message_id and intent. Do not invent a ninth label. If a message mentions
+money deducted/payment pending after a failed transaction, use payment_failed.
+If the customer asks for money back/cancellation, use refund_request.
+If the customer asks about a certificate, use certificate_not_received.
+OTP/password/account sign-in problems are login_issue.
+Locked modules, missing lessons/media, course not opening, or finding a purchased
+course are course_access.
+Course fees, discounts and EMI are price_question.
+Questions about jobs, placements, internships or whether companies will call are
+job_guarantee_question.
+STOP, unsubscribe, remove my number, or requests not to message are stop_messages.
+
+REPLY-DRAFTING PROMPT
+
+Draft a reply for the selected customer message using only these rules:
+- Failed payment with money debited: auto-reversal in 5–7 working days; ask for UPI
+  transaction ID; never promise an instant refund.
+- Refund: full refund within 7 days of purchase only if less than 30% watched;
+  otherwise no refund and offer a course switch. If purchase age/watch progress is
+  unknown, ask for the missing details; do not assume eligibility.
+- Certificate: issued within 24 hours of passing final test; name correction takes
+  48 hours.
+- Never promise a job, placement or internship. Explain skills, certificate and practice.
+- Price: Rs 249 per course; Data Analytics Pro Rs 1,499; no discount codes; no EMI.
+- STOP or similar: one-line unsubscribe confirmation and nothing else.
+Keep under 60 words, polite, no emojis, and use Hinglish if the customer wrote Hinglish.
+Do not invent support procedures or customer/account details.
